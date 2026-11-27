@@ -1,0 +1,9 @@
+# build output
+*.o
+/push_swap
+
+# local practice and editor files
+practice/
+.vscode/
+.DS_Store
+*.dSYM/
