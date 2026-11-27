@@ -51,6 +51,9 @@ Personal GitHub copy maintained by **ahailu**.
 
 - 42 `push_swap` subject, version 1.2, for stack operations, strategy requirements, and benchmarks.
 - [42 Norminette](https://github.com/42School/norminette) for style checks.
-- [NIST Dictionary of Algorithms and Data Structures](https://xlinux.nist.gov/dads/) for sorting terminology.
+- For C pointer basics and dereferencing, see [W3Schools C Pointers](https://www.w3schools.com/c/c_pointers.php).
+- For grouping fields in stack and node types, see [W3Schools C Structures](https://www.w3schools.com/c/c_structs.php).
+- For a worked example of stable, least-significant-digit passes, see [NIST’s radix sort reference](https://xlinux.nist.gov/dads/HTML/radixsort.html).
+- To replay and inspect stack moves in a browser, use the [Push Swap Visualizer](https://push-swap-visualizer.vercel.app/).
 
 AI tools helped me understand C pointers, linked lists, and sorting strategies. They also assisted with implementation, review, testing, and documentation.
