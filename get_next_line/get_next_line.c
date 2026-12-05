@@ -27,6 +27,8 @@ char	*get_next_line(int fd)
 	line.len = 0;
 	line.capacity = 0;
 	status = gnl_collect(&source, &line);
+	if (status >= 0 && line.data && !gnl_resize_line(&line, line.len + 1))
+		status = -1;
 	if (status <= 0 || source.pos == source.len)
 		gnl_reset(&source);
 	if (status < 0)

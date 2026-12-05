@@ -38,43 +38,54 @@ static int	refill(t_gnl_source *source)
 	return (1);
 }
 
-static void	copy_bytes(char *dest, const char *data, size_t count)
+int	gnl_resize_line(t_gnl_line *line, size_t capacity)
 {
+	char	*grown;
 	size_t	i;
 
+	if (line->capacity == capacity)
+		return (1);
+	grown = malloc(capacity);
+	if (!grown)
+		return (0);
 	i = 0;
-	while (i < count)
+	while (i < line->len)
 	{
-		dest[i] = data[i];
+		grown[i] = line->data[i];
 		i++;
 	}
+	grown[i] = '\0';
+	free(line->data);
+	line->data = grown;
+	line->capacity = capacity;
+	return (1);
 }
 
 static int	append(t_gnl_line *line, const char *data, size_t count)
 {
-	char	*grown;
-	size_t	needed;
+	size_t	end;
 	size_t	capacity;
+	size_t	i;
 
 	if (count > SIZE_MAX - line->len - 1)
 		return (0);
-	needed = line->len + count + 1;
-	if (needed > line->capacity)
+	end = line->len + count;
+	if (end + 1 > line->capacity)
 	{
-		capacity = needed;
-		if (line->capacity <= SIZE_MAX / 2 && line->capacity * 2 > needed)
+		capacity = end + 1;
+		if (line->capacity <= SIZE_MAX / 2 && line->capacity * 2 > capacity)
 			capacity = line->capacity * 2;
-		grown = malloc(capacity);
-		if (!grown)
+		if (!gnl_resize_line(line, capacity))
 			return (0);
-		copy_bytes(grown, line->data, line->len);
-		free(line->data);
-		line->data = grown;
-		line->capacity = capacity;
 	}
-	copy_bytes(line->data + line->len, data, count);
-	line->len += count;
-	line->data[line->len] = '\0';
+	i = 0;
+	while (i < count)
+	{
+		line->data[line->len + i] = data[i];
+		i++;
+	}
+	line->len = end;
+	line->data[end] = '\0';
 	return (1);
 }
 

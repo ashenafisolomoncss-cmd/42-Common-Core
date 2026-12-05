@@ -38,6 +38,7 @@ typedef struct s_gnl_line
 
 char	*get_next_line(int fd);
 void	gnl_reset(t_gnl_source *source);
+int		gnl_resize_line(t_gnl_line *line, size_t capacity);
 int		gnl_collect(t_gnl_source *source, t_gnl_line *line);
 
 #endif
